@@ -187,7 +187,9 @@ public abstract class MmsReceivedReceiver extends BroadcastReceiver {
         if (!(pdu instanceof RetrieveConf)) {
             return null;
         }
-        return pdu.getFrom().getString();
+        // Some MMS PDUs may not have a From field - handle null gracefully
+        final EncodedStringValue from = pdu.getFrom();
+        return from != null ? from.getString() : null;
     }
 
     private void updateNotificationIndRetrieveStatus(Context context, String locationUrl, int retrieveStatus) {
